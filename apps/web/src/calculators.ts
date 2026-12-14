@@ -26,6 +26,14 @@ export const calculators: Calculator[] = [
   },
   {
     group: "Investments",
+    path: "/fd",
+    name: "FD calculator",
+    description: "What will my fixed deposit be worth at maturity?",
+    sourceUrl: "https://sbi.bank.in/web/student-platform/maturity-value-calculator",
+    sourceName: "State Bank of India: maturity value calculator",
+  },
+  {
+    group: "Investments",
     path: "/sip",
     name: "SIP calculator",
     description: "What will a monthly investment grow to?",
