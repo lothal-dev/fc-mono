@@ -45,3 +45,10 @@ audit:
       ["apps/web/src/routes/**", "apps/web/src/calculators.ts", "apps/web/src/router.tsx"]
     shared-ui: ["apps/web/src/components/**", "apps/web/src/styles.css"]
     config: [".github/**", "*.json", "*.yaml", "*.ts"]
+
+preview:
+  # Netlify deploy preview of each PR; the reviewer gets phone-width screenshots of these pages.
+  url: https://deploy-preview-{pr}--fc-mono.netlify.app
+  pages:
+    - "/"
+  page_from: "^apps/web/src/routes/(?!home)([a-z0-9-]+)\\.tsx$"

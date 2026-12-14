@@ -3,6 +3,8 @@
 name: ci
 on:
   pull_request:
+  # The factory starts CI on its branches this way: pushes from Actions' own token don't trigger workflows.
+  workflow_dispatch:
   push:
     branches: [main]
 
