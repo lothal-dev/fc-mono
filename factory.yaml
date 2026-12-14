@@ -51,4 +51,4 @@ preview:
   url: https://deploy-preview-{pr}--fc-mono.netlify.app
   pages:
     - "/"
-  page_from: "^apps/web/src/routes/(?!home)([a-z0-9-]+)\\.tsx$"
+  page_from: "^apps/web/src/routes/(?!home)([a-z0-9-]+)[.]tsx$"
