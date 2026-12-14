@@ -18,4 +18,11 @@ export const calculators: Calculator[] = [
       "https://bankofbaroda.bank.in/banking-mantra/loans-borrowings/articles/smart-ways-to-calculate-emi-on-personal-loan",
     sourceName: "Bank of Baroda: smart ways to calculate EMI on a personal loan",
   },
+  {
+    path: "/sip",
+    name: "SIP calculator",
+    description: "What will a monthly investment grow to?",
+    sourceUrl: "https://www.bajajamc.com/knowledge-centre/sip-calculation-formula",
+    sourceName: "Bajaj Finserv Mutual Fund: SIP calculation formula",
+  },
 ];
