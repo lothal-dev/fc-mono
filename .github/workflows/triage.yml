@@ -18,8 +18,10 @@ jobs:
     if: >-
       (github.event.action != 'labeled' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
       || github.event.label.name == 'triage'
-    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@1ecb36c54ca8af26777f71678b49f6df783e1762
+    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@e7234c5251a818f8924c3879a12b693b6b795ff1
     with:
       issue: ${{ github.event.issue.number }}
+      # Only if a run stops with "Can't tell which lightsout commit this project pinned":
+      # lightsout-ref: <commit sha>
     secrets:
       claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

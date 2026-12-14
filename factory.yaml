@@ -22,18 +22,31 @@ build:
 gate:
   # fc-mono is the test bed: the gate merges what passes, and every merge is audited.
   mode: auto
+  # CI's job name: the gate only passes once it has run and passed on the PR's head.
+  required_checks:
+    - ready
   never_auto:
     - ".github/**"
-    - ".claude/**"
+    - "**/.claude/**"
     - "factory.yaml"
-    - "package.json"
+    - "**/package.json"
     - "pnpm-lock.yaml"
+    - "pnpm-workspace.yaml"
+    - "**/vite.config.*"
+    - "**/tsconfig*.json"
+    - "**/AGENTS.md"
+    - "**/CLAUDE.md"
     - "netlify.toml"
     - "docs/**"
     - "apps/web/src/components/**"
     - "apps/web/src/styles.css"
+  # A gate merge from Actions doesn't start "on: push" workflows, so run CI on main after it.
+  # (Netlify's own app still deploys on the merge.)
+  after_merge:
+    - ci.yml
+  # The lightsout reviewer is the only one the gate can check. CodeRabbit isn't installed.
   require_reviews:
-    - coderabbit
+    - lightsout
   review_agent: claude-code
 
 audit:
@@ -52,3 +65,5 @@ preview:
   pages:
     - "/"
   page_from: "^apps/web/src/routes/(?!home)([a-z0-9-]+)[.]tsx$"
+  # Netlify reports the preview as the "deploy/netlify" commit status.
+  status_context: netlify
