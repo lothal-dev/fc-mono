@@ -1,0 +1,21 @@
+# Temporary: checks whether Netlify builds deploy previews for PRs opened by github-actions[bot].
+name: bot-pr-test
+on: workflow_dispatch
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          git config user.name "lightsout[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b test/bot-preview
+          echo "<!-- bot preview test -->" >> apps/web/index.html
+          git commit -am "Test: bot-opened PR preview (temporary)"
+          git push -u origin test/bot-preview
+          gh pr create --draft --title "Test: does Netlify preview bot PRs? (temporary)" --body "Temporary test, will be closed."
