@@ -16,8 +16,13 @@ on:
         description: "run, or doctor to check the setup without using Claude"
         required: false
         type: choice
-        options: [run, doctor]
+        options: [run, doctor, gate]
         default: run
+      pr:
+        description: "Pull request number, for mode gate"
+        required: false
+        type: number
+        default: 0
 
 permissions:
   contents: write
@@ -36,15 +41,16 @@ jobs:
     concurrency:
       group: factory
       cancel-in-progress: false
-    uses: mbaljeetsingh/lightsout/.github/workflows/factory.yml@3184b570901d4d0a085f40066e5d9e03c987df1a
+    uses: mbaljeetsingh/lightsout/.github/workflows/factory.yml@3e3aef63453c0b5c7c50f6de3f676aa5b2e20f17
     with:
       # A label builds the whole backlog (issue 0), not just the issue that was labelled: GitHub
       # keeps only one waiting run, so the one that survives must pick up every labelled issue.
       # Dispatch inputs arrive as text; the reusable workflow wants a number.
       issue: ${{ fromJSON(inputs.issue || '0') }}
       mode: ${{ inputs.mode || 'run' }}
+      pr: ${{ fromJSON(inputs.pr || '0') }}
       # The same commit as in "uses:" above. GitHub doesn't tell a called workflow which commit of
       # itself is running, so the kit is checked out at this ref. Change both together.
-      lightsout-ref: 3184b570901d4d0a085f40066e5d9e03c987df1a
+      lightsout-ref: 3e3aef63453c0b5c7c50f6de3f676aa5b2e20f17
     secrets:
       claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
