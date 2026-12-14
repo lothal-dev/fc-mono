@@ -57,11 +57,15 @@ export function gst({ mode, amount, ratePercent }: GstInput): GstResult {
     throw new RangeError("These numbers are too large to calculate. Try a smaller amount.");
   }
   const gstAmount = toPaisa(total - priceBeforeGst);
+  // Split in whole paise so the two halves always add up to the GST shown.
+  // When the GST is an odd number of paise, SGST gets the extra paisa.
+  const gstPaise = Math.round(gstAmount * 100);
+  const cgst = Math.floor(gstPaise / 2) / 100;
   return {
     priceBeforeGst,
     gst: gstAmount,
-    cgst: gstAmount / 2,
-    sgst: gstAmount / 2,
+    cgst,
+    sgst: toPaisa(gstAmount - cgst),
     total,
   };
 }

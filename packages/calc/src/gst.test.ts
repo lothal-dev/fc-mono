@@ -26,6 +26,15 @@ describe("gst", () => {
     expect(result.cgst).toBeCloseTo(76.27, 2);
   });
 
+  it("splits an odd number of paise so CGST and SGST add up to the GST", () => {
+    const result = gst({ mode: "add", amount: 1, ratePercent: 1 });
+    expect(result.gst).toBe(0.01);
+    expect(result.cgst).toBe(0);
+    expect(result.sgst).toBe(0.01);
+    const odd = gst({ mode: "remove", amount: 1000, ratePercent: 18 });
+    expect(odd.cgst + odd.sgst).toBeCloseTo(odd.gst, 10);
+  });
+
   it("handles 40%, a zero rate and a zero amount", () => {
     expect(gst({ mode: "add", amount: 1000, ratePercent: 40 }).total).toBe(1400);
     expect(gst({ mode: "remove", amount: 1000, ratePercent: 0 }).gst).toBe(0);
