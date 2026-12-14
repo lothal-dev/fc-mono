@@ -28,6 +28,7 @@ gate:
     - "factory.yaml"
     - "package.json"
     - "pnpm-lock.yaml"
+    - "netlify.toml"
     - "docs/**"
     - "apps/web/src/components/**"
     - "apps/web/src/styles.css"

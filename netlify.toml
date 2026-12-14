@@ -1,0 +1,20 @@
+# Netlify builds a deploy preview for every pull request and deploys main to production.
+# Build minutes are shared across the team's projects, so docs-only changes skip the build.
+
+[build]
+command = "pnpm build"
+publish = "apps/web/dist"
+# Exit 0 means "nothing to build": skip when only docs or Markdown changed.
+ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs' ':(exclude)*.md'"
+
+[build.environment]
+# Node comes from .nvmrc.
+PNPM_VERSION = "10.33.0"
+# No git hooks on the build machine: the prepare script would install them.
+VP_GIT_HOOKS = "0"
+
+# One page app: every path serves index.html, so links like /sip work.
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
