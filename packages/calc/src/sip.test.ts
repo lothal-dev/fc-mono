@@ -72,5 +72,50 @@ describe("sip", () => {
     expect(() => sip({ monthlyInvestment: 1_000, annualReturnPercent: 12, years: 0 })).toThrow(
       "The time period must be at least one month.",
     );
+    expect(() =>
+      sip({ monthlyInvestment: Number.NEGATIVE_INFINITY, annualReturnPercent: 12, years: 10 }),
+    ).toThrow("The monthly investment must be more than zero.");
+    expect(() =>
+      sip({ monthlyInvestment: 1_000, annualReturnPercent: Number.NEGATIVE_INFINITY, years: 10 }),
+    ).toThrow("The expected return can't be negative.");
+  });
+
+  it("rejects a time period under one month, even one that would round up to a month", () => {
+    const valid = { monthlyInvestment: 1_000, annualReturnPercent: 12, years: 10 };
+    const message = "The time period must be at least one month.";
+    expect(() => sip({ ...valid, years: 0.042 })).toThrow(message);
+    expect(() => sip({ ...valid, years: 0.05 })).toThrow(message);
+    expect(() => sip({ ...valid, years: 0.083 })).toThrow(message);
+    expect(() => sip({ ...valid, years: -1 })).toThrow(message);
+    expect(() => sip({ ...valid, years: Number.NEGATIVE_INFINITY })).toThrow(message);
+    expect(sip({ ...valid, years: 1 / 12 }).totalInvested).toBe(1_000);
+    expect(sip({ ...valid, years: 0.09 }).totalInvested).toBe(1_000);
+  });
+
+  it("rejects numbers too large to calculate instead of returning infinity", () => {
+    const valid = { monthlyInvestment: 10_000, annualReturnPercent: 12, years: 10 };
+    for (const input of [
+      { ...valid, years: 6_000 },
+      { ...valid, annualReturnPercent: 1e9, years: 50 },
+      { ...valid, monthlyInvestment: 1e308 },
+      { ...valid, monthlyInvestment: 1e308, annualReturnPercent: 0 },
+      { ...valid, monthlyInvestment: Number.POSITIVE_INFINITY },
+      { ...valid, annualReturnPercent: Number.POSITIVE_INFINITY },
+      { ...valid, years: Number.POSITIVE_INFINITY },
+    ]) {
+      expect(() => sip(input)).toThrow(RangeError);
+      expect(() => sip(input)).toThrow("These numbers are too large to calculate.");
+    }
+  });
+
+  it("asks for the number when a field is empty", () => {
+    const valid = { monthlyInvestment: 1_000, annualReturnPercent: 12, years: 10 };
+    expect(() => sip({ ...valid, monthlyInvestment: Number.NaN })).toThrow(
+      "Enter the monthly investment.",
+    );
+    expect(() => sip({ ...valid, annualReturnPercent: Number.NaN })).toThrow(
+      "Enter the expected return.",
+    );
+    expect(() => sip({ ...valid, years: Number.NaN })).toThrow("Enter the time period.");
   });
 });
