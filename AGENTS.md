@@ -19,7 +19,7 @@ apps/web        @fc/web: src/calculators.ts is the list of calculators; src/rout
 
 ## Rules
 
-- **Done means `pnpm ready` passes** (Oxfmt, Oxlint, every package's tests). Don't weaken or delete a test to make it pass.
+- **Done means `pnpm ready` passes** (Oxfmt, Oxlint, TypeScript, every package's tests). Don't weaken or delete a test to make it pass.
 - **Small changes:** one calculator or one fix per PR.
 - **Every calculator page links its official source and shows the disclaimer** (`<Disclaimer />`). `src/calculators.test.ts` checks the list.
 - **Don't change `docs/DESIGN.md`, `docs/PRD.md`, shared components or styles** unless the issue asks for it. Those changes are always reviewed by a person.

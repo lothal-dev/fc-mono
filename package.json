@@ -8,8 +8,9 @@
   "scripts": {
     "dev": "pnpm --filter @fc/web dev",
     "build": "vp run -r build",
-    "ready": "vp check && vp run -r test",
-    "prepare": "vp config"
+    "ready": "vp check && pnpm typecheck && vp run -r test",
+    "prepare": "vp config",
+    "typecheck": "tsc --noEmit -p packages/calc && tsc --noEmit -p apps/web"
   },
   "devDependencies": {
     "typescript": "catalog:",
