@@ -18,7 +18,7 @@ jobs:
     if: >-
       (github.event.action != 'labeled' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
       || github.event.label.name == 'triage'
-    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@20b3b7d6076e0c38a9801cee8e366f88d82e7d35
+    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@c58553b4937b6086783117719b7aead91126735b
     with:
       issue: ${{ github.event.issue.number }}
     secrets:
