@@ -35,7 +35,7 @@ permissions:
 jobs:
   factory:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'factory'
-    uses: mbaljeetsingh/lightsout/.github/workflows/factory.yml@c58553b4937b6086783117719b7aead91126735b
+    uses: mbaljeetsingh/lightsout/.github/workflows/factory.yml@1ecb36c54ca8af26777f71678b49f6df783e1762
     with:
       # Dispatch inputs arrive as text; the reusable workflow wants a number.
       issue: ${{ fromJSON(github.event.issue.number || inputs.issue || '0') }}
