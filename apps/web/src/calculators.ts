@@ -25,4 +25,11 @@ export const calculators: Calculator[] = [
     sourceUrl: "https://www.bajajamc.com/knowledge-centre/sip-calculation-formula",
     sourceName: "Bajaj Finserv Mutual Fund: SIP calculation formula",
   },
+  {
+    path: "/gst",
+    name: "GST calculator",
+    description: "How much GST do I add to a price, or how much is inside it?",
+    sourceUrl: "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf",
+    sourceName: "GST Council: FAQs on the GST rate changes",
+  },
 ];
