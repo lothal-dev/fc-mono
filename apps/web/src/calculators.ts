@@ -1,0 +1,21 @@
+export interface Calculator {
+  /** URL path, for example "/emi". Must match a route in router.tsx. */
+  path: string;
+  name: string;
+  /** One sentence: the question the page answers. */
+  description: string;
+  /** The official source for the formula or rules. */
+  sourceUrl: string;
+  sourceName: string;
+}
+
+export const calculators: Calculator[] = [
+  {
+    path: "/emi",
+    name: "EMI calculator",
+    description: "What will my loan cost each month, and in total?",
+    sourceUrl:
+      "https://bankofbaroda.bank.in/banking-mantra/loans-borrowings/articles/smart-ways-to-calculate-emi-on-personal-loan",
+    sourceName: "Bank of Baroda: smart ways to calculate EMI on a personal loan",
+  },
+];

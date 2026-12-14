@@ -1,0 +1,45 @@
+# factory.yaml: this repo's settings for the lightsout factory.
+
+project:
+  install: pnpm install
+  ready: pnpm ready
+  boot: pnpm dev
+
+intake:
+  tracker: github
+  # A maintainer adds the "factory" label to start a build.
+  start: label
+  label: factory
+  max_changed_lines: 300
+
+build:
+  agent: claude-code
+  max_fix_rounds: 2
+  max_cost_usd: 5
+  max_minutes: 30
+
+gate:
+  # fc-mono is the test bed: auto-merge comes once the gate exists, with every merge audited.
+  mode: observe
+  never_auto:
+    - ".github/**"
+    - ".claude/**"
+    - "factory.yaml"
+    - "package.json"
+    - "pnpm-lock.yaml"
+    - "docs/**"
+    - "apps/web/src/components/**"
+    - "apps/web/src/styles.css"
+  require_reviews:
+    - coderabbit
+  review_agent: claude-code
+
+audit:
+  # Test bed: every merge is audited.
+  sample_rate: 1
+  kinds:
+    calc-logic: ["packages/calc/**"]
+    calculator-page:
+      ["apps/web/src/routes/**", "apps/web/src/calculators.ts", "apps/web/src/router.tsx"]
+    shared-ui: ["apps/web/src/components/**", "apps/web/src/styles.css"]
+    config: [".github/**", "*.json", "*.yaml", "*.ts"]
