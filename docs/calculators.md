@@ -19,6 +19,8 @@ EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)
 
 **Source:** [Bank of Baroda: smart ways to calculate EMI on a personal loan](https://bankofbaroda.bank.in/banking-mantra/loans-borrowings/articles/smart-ways-to-calculate-emi-on-personal-loan)
 
+**Test:** `packages/calc/src/emi.test.ts`
+
 ## FD calculator
 
 Maturity value of a fixed deposit, with interest compounded every quarter.
@@ -35,6 +37,8 @@ A = P × (1 + r / 4)^(4 × t)
 **Worked example:** ₹1,00,000 at 7% a year for 5 years. The maturity value is ₹1,41,478, so the interest earned is ₹41,478.
 
 **Source:** [State Bank of India: maturity value calculator](https://sbi.bank.in/web/student-platform/maturity-value-calculator)
+
+**Test:** `packages/calc/src/fd.test.ts`
 
 ## SIP calculator
 
@@ -53,6 +57,8 @@ M = P × ((1 + i)^n − 1) / i × (1 + i)
 **Worked example:** ₹10,000 a month at 12% a year for 10 years. `i` = 0.01, `n` = 120. The future value is ₹23,23,391 on ₹12,00,000 invested, a gain of ₹11,23,391.
 
 **Source:** [Bajaj Finserv Mutual Fund: SIP calculation formula](https://www.bajajamc.com/knowledge-centre/sip-calculation-formula)
+
+**Test:** `packages/calc/src/sip.test.ts`
 
 ## GST calculator
 
@@ -76,3 +82,5 @@ CGST = SGST = GST ÷ 2
 **Worked example (remove):** ₹1,000 including 18% GST. The price before GST is ₹847.46 and the GST is ₹152.54.
 
 **Source:** [GST Council: FAQs on the GST rate changes](https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf)
+
+**Test:** `packages/calc/src/gst.test.ts`
