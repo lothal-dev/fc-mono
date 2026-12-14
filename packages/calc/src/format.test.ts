@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
-import { formatINR, formatNumber } from "./format.ts";
+import { formatINR, formatINRPaise, formatNumber } from "./format.ts";
+
+describe("formatINRPaise", () => {
+  it("shows paise in Indian grouping", () => {
+    expect(formatINRPaise(1180)).toBe("₹1,180.00");
+    expect(formatINRPaise(1234567.5)).toBe("₹12,34,567.50");
+  });
+});
 
 describe("formatINR", () => {
   it("groups in lakhs and crores", () => {

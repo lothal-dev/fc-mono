@@ -20,6 +20,12 @@ pnpm dev     # the website
 pnpm ready   # format, lint and tests
 ```
 
+## The factory
+
+New calculators come in as GitHub issues and are built by [lightsout](https://github.com/mbaljeetsingh/lightsout) in GitHub Actions: an issue labelled `factory` becomes a reviewed pull request, and the gate merges it when every check passes.
+
+Runs use the Claude account whose token is in the `CLAUDE_CODE_OAUTH_TOKEN` repo secret. **If you fork this repo,** set your own from `claude setup-token`; forks never get the original's. Setup steps: [lightsout's docs/setup.md](https://github.com/mbaljeetsingh/lightsout/blob/main/docs/setup.md).
+
 ## Not financial advice
 
 The calculators give estimates for planning. They are not financial, tax or investment advice.
