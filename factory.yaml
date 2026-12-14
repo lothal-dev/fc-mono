@@ -15,12 +15,13 @@ intake:
 build:
   agent: claude-code
   max_fix_rounds: 2
+  review_fix_rounds: 1
   max_cost_usd: 5
   max_minutes: 30
 
 gate:
-  # fc-mono is the test bed: auto-merge comes once the gate exists, with every merge audited.
-  mode: observe
+  # fc-mono is the test bed: the gate merges what passes, and every merge is audited.
+  mode: auto
   never_auto:
     - ".github/**"
     - ".claude/**"

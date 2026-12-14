@@ -2,7 +2,7 @@
 
 EMI, SIP, PPF, income tax (old and new regime), GST and FD calculators, with Indian number formats (₹, lakh, crore) and the official source for every formula.
 
-> **Status:** early. The EMI calculator is the reference page; the rest are built by the lightsout factory from GitHub issues.
+> **Status:** early. The EMI calculator is the reference page; the rest are built by the [lightsout](https://github.com/mbaljeetsingh/lightsout) factory from GitHub issues.
 
 ## Layout
 
