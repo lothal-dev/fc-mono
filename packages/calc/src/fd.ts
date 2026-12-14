@@ -1,0 +1,48 @@
+export interface FdInput {
+  /** Deposit amount in rupees. */
+  principal: number;
+  /** Interest rate in % per year, for example 7 for 7%. */
+  annualRatePercent: number;
+  /** Term in years. Must be at least 0.25 (three months). */
+  years: number;
+}
+
+export interface FdResult {
+  maturityValue: number;
+  interestEarned: number;
+}
+
+/**
+ * Maturity value of a fixed deposit with interest compounded every quarter.
+ *
+ *   A = P × (1 + r / 4)^(4 × t)
+ *
+ * P is the deposit, r the yearly rate as a fraction and t the term in years.
+ */
+export function fd({ principal, annualRatePercent, years }: FdInput): FdResult {
+  if (Number.isNaN(principal)) {
+    throw new RangeError("Enter the deposit amount.");
+  }
+  if (principal <= 0) {
+    throw new RangeError("The deposit amount must be more than zero.");
+  }
+  if (Number.isNaN(annualRatePercent)) {
+    throw new RangeError("Enter the interest rate.");
+  }
+  if (annualRatePercent < 0) {
+    throw new RangeError("The interest rate can't be negative.");
+  }
+  if (Number.isNaN(years)) {
+    throw new RangeError("Enter the term.");
+  }
+  if (years < 0.25) {
+    throw new RangeError("The term must be at least three months (0.25 years).");
+  }
+  const maturityValue = principal * (1 + annualRatePercent / 400) ** (4 * years);
+  if (!Number.isFinite(maturityValue)) {
+    throw new RangeError(
+      "These numbers are too large to calculate. Try a smaller deposit, a lower interest rate or a shorter term.",
+    );
+  }
+  return { maturityValue, interestEarned: maturityValue - principal };
+}

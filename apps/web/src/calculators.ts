@@ -19,6 +19,13 @@ export const calculators: Calculator[] = [
     sourceName: "Bank of Baroda: smart ways to calculate EMI on a personal loan",
   },
   {
+    path: "/fd",
+    name: "FD calculator",
+    description: "What will my fixed deposit be worth at maturity?",
+    sourceUrl: "https://sbi.bank.in/web/student-platform/maturity-value-calculator",
+    sourceName: "State Bank of India: maturity value calculator",
+  },
+  {
     path: "/sip",
     name: "SIP calculator",
     description: "What will a monthly investment grow to?",
