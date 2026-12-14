@@ -2,12 +2,14 @@ import { createRootRoute, createRoute, createRouter } from "@tanstack/react-rout
 import { Layout } from "./components/Layout.tsx";
 import { EmiPage } from "./routes/emi.tsx";
 import { HomePage } from "./routes/home.tsx";
+import { SipPage } from "./routes/sip.tsx";
 
 const rootRoute = createRootRoute({ component: Layout });
 
 const routes = [
   createRoute({ getParentRoute: () => rootRoute, path: "/", component: HomePage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/emi", component: EmiPage }),
+  createRoute({ getParentRoute: () => rootRoute, path: "/sip", component: SipPage }),
 ];
 
 export const router = createRouter({ routeTree: rootRoute.addChildren(routes) });
