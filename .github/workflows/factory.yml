@@ -8,12 +8,14 @@ on:
   workflow_dispatch:
     inputs:
       issue:
-        description: Issue number to build
-        required: true
+        description: Issue number to build (leave 0 to build every open issue labelled "factory")
+        required: false
         type: number
+        default: 0
 
 concurrency:
-  group: factory-${{ github.event.issue.number || inputs.issue }}
+  # One factory run at a time: runs share the Claude subscription and the preview builds.
+  group: factory
   cancel-in-progress: false
 
 permissions:
@@ -27,7 +29,7 @@ permissions:
 jobs:
   factory:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'factory'
-    uses: mbaljeetsingh/lightsout/.github/workflows/factory.yml@1f0ec949dbfcc2ed7fb7b8d2347e8190dbc292fe
+    uses: mbaljeetsingh/lightsout/.github/workflows/factory.yml@4ca9e09e633ce93aec0ae6b771e8e545b73955f6
     with:
       issue: ${{ github.event.issue.number || inputs.issue }}
     secrets:
