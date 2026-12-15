@@ -14,6 +14,7 @@ describe("emi", () => {
     expect(result.months).toBe(240);
     expect(result.totalPayment).toBeCloseTo(2_159_342.29, 1);
     expect(result.totalInterest).toBeCloseTo(1_159_342.29, 1);
+    expect(result.totalInterestPercent).toBe(115.9);
   });
 
   it("₹5,00,000 at 10% for 5 years is ₹10,624 a month", () => {

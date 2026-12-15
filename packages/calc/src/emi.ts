@@ -13,6 +13,8 @@ export interface EmiResult {
   months: number;
   totalPayment: number;
   totalInterest: number;
+  /** Total interest as a % of the loan amount, rounded to one decimal place. */
+  totalInterestPercent: number;
 }
 
 /**
@@ -59,5 +61,7 @@ export function emi({ principal, annualRatePercent, years }: EmiInput): EmiResul
       "These numbers are too large to calculate. Try a smaller loan amount, a lower interest rate or a shorter loan term.",
     );
   }
-  return { emi: monthly, months, totalPayment, totalInterest: totalPayment - principal };
+  const totalInterest = totalPayment - principal;
+  const totalInterestPercent = Math.round((totalInterest / principal) * 1000) / 10;
+  return { emi: monthly, months, totalPayment, totalInterest, totalInterestPercent };
 }
