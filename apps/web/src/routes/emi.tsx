@@ -1,6 +1,6 @@
 // The reference calculator page. New calculators copy this file's structure:
 // title and intro, inputs, results, how it's calculated, source, disclaimer (docs/DESIGN.md).
-import { emi, formatINR } from "@fc/calc";
+import { emi, formatINR, formatNumber } from "@fc/calc";
 import { useState } from "react";
 import { calculators } from "../calculators.ts";
 import { Card } from "../components/Card.tsx";
@@ -70,6 +70,10 @@ export function EmiPage() {
           <dl className="flex flex-col gap-3" aria-live="polite">
             <ResultRow primary label="Monthly EMI" value={formatINR(result.emi)} />
             <ResultRow label="Total interest" value={formatINR(result.totalInterest)} />
+            <ResultRow
+              label="Interest as a share of the loan"
+              value={`${formatNumber(result.totalInterestPercent)}% of the loan`}
+            />
             <ResultRow label="Total amount paid" value={formatINR(result.totalPayment)} />
             <ResultRow label="Number of instalments" value={String(result.months)} />
           </dl>
