@@ -34,7 +34,13 @@ A = P × (1 + r / 4)^(4 × t)
 - `r`: the yearly rate as a fraction (7% is 0.07).
 - `t`: the term in years, at least 0.25 (three months).
 
-**Worked example:** ₹1,00,000 at 7% a year for 5 years. The maturity value is ₹1,41,478, so the interest earned is ₹41,478.
+The result also shows the effective annual yield, the real return over one year once quarterly compounding is counted:
+
+```
+effective annual yield = (1 + r / 4)^4 − 1
+```
+
+**Worked example:** ₹1,00,000 at 7% a year for 5 years. The maturity value is ₹1,41,478, so the interest earned is ₹41,478. The effective annual yield at 7% is 7.19%.
 
 **Source:** [State Bank of India: maturity value calculator](https://sbi.bank.in/web/student-platform/maturity-value-calculator)
 
