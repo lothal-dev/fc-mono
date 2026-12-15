@@ -12,8 +12,8 @@ on:
     types: [submitted]
   # A sweep that picks up approved issues a run missed (for example one queued behind another run).
   # Each run with nothing to build takes about half a minute of Actions time.
-schedule:
-  - cron: "23 * * * *"
+  schedule:
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       issue:
