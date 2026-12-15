@@ -20,11 +20,11 @@ jobs:
     if: >-
       (github.event.action != 'labeled' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
       || github.event.label.name == 'triage'
-    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@89bb3cbf9a0f6f8ad99adca19f2d0ff6d5e49650
+    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@204bd8dc453b4097f4452c233acb98f1c9865fe3
     with:
       issue: ${{ github.event.issue.number }}
       # The same commit as in "uses:" above. GitHub doesn't tell a called workflow which commit of
       # itself is running, so the kit is checked out at this ref. Change both together.
-      lightsout-ref: 89bb3cbf9a0f6f8ad99adca19f2d0ff6d5e49650
+      lightsout-ref: 204bd8dc453b4097f4452c233acb98f1c9865fe3
     secrets:
       claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
