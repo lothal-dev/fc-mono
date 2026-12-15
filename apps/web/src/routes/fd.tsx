@@ -92,6 +92,13 @@ export function FdPage() {
             A is the maturity value, P is the deposit, r is the yearly rate (as a fraction, so 7% is
             0.07) and t is the term in years.
           </p>
+          <p className="rounded-lg bg-zinc-50 p-3 font-mono">
+            Effective annual yield = (1 + r ÷ 4)^4 − 1
+          </p>
+          <p>
+            This is the real return over one year once quarterly compounding is counted. At 7% it is
+            7.19%.
+          </p>
           <p>
             Source:{" "}
             <a
