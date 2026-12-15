@@ -50,7 +50,7 @@ gate:
     - "**/AGENTS.md"
     - "**/CLAUDE.md"
     - "netlify.toml"
-    - "docs/**"
+    - docs/DESIGN.md
     - "apps/web/src/components/**"
     - "apps/web/src/styles.css"
   # A gate merge from Actions doesn't start "on: push" workflows, so run CI on main after it.
