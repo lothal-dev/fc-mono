@@ -12,17 +12,19 @@ concurrency:
 permissions:
   contents: read
   issues: write
+  # With intake.auto_build, triage starts the factory workflow for issues it finds ready.
+  actions: write
 
 jobs:
   triage:
     if: >-
       (github.event.action != 'labeled' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
       || github.event.label.name == 'triage'
-    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@7d9d3d43a96ccdfb2c95bce370b723f3b9c02aaa
+    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@e6f51df686bb4754083002f0ff1e9f2dff08d074
     with:
       issue: ${{ github.event.issue.number }}
       # The same commit as in "uses:" above. GitHub doesn't tell a called workflow which commit of
       # itself is running, so the kit is checked out at this ref. Change both together.
-      lightsout-ref: 7d9d3d43a96ccdfb2c95bce370b723f3b9c02aaa
+      lightsout-ref: e6f51df686bb4754083002f0ff1e9f2dff08d074
     secrets:
       claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

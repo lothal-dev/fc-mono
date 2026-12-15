@@ -6,6 +6,10 @@ project:
   boot: pnpm dev
 
 intake:
+  # "collaborators": when triage finds an issue from someone with write access ready, it adds the
+  # label above and starts the factory. "off": a person adds the label. Issues from anyone else
+  # always wait for a person.
+  auto_build: collaborators
   tracker: github
   # A maintainer adds the "factory" label to start a build.
   start: label
