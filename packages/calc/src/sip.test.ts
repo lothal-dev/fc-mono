@@ -9,6 +9,7 @@ describe("sip", () => {
     expect(Math.round(result.futureValue)).toBe(2_323_391);
     expect(result.totalInvested).toBe(1_200_000);
     expect(Math.round(result.estimatedGains)).toBe(1_123_391);
+    expect(result.estimatedGainsPercent).toBe(93.6);
   });
 
   it("₹1,000 a month at 12% for 1 year grows to ₹12,809", () => {
