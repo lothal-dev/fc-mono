@@ -69,6 +69,10 @@ export function FdPage() {
           <dl className="flex flex-col gap-3" aria-live="polite">
             <ResultRow primary label="Maturity value" value={formatINR(result.maturityValue)} />
             <ResultRow label="Interest earned" value={formatINR(result.interestEarned)} />
+            <ResultRow
+              label="Effective annual yield"
+              value={`${result.effectiveAnnualYieldPercent.toFixed(2)}%`}
+            />
           </dl>
         ) : (
           <p role="alert" className="text-sm text-red-700">

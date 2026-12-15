@@ -4,6 +4,20 @@ import { fd } from "./fd.ts";
 // Quarterly compounding, as in State Bank of India's maturity value calculator:
 // https://sbi.bank.in/web/student-platform/maturity-value-calculator
 describe("fd", () => {
+  it("shows an effective annual yield of 7.19% at 7% compounded quarterly", () => {
+    const { effectiveAnnualYieldPercent } = fd({
+      principal: 100_000,
+      annualRatePercent: 7,
+      years: 5,
+    });
+    expect(effectiveAnnualYieldPercent.toFixed(2)).toBe("7.19");
+  });
+
+  it("has an effective yield of zero at a zero rate", () => {
+    const result = fd({ principal: 1000, annualRatePercent: 0, years: 1 });
+    expect(result.effectiveAnnualYieldPercent).toBe(0);
+  });
+
   it("₹1,00,000 at 7% for 5 years matures at ₹1,41,478", () => {
     const result = fd({ principal: 100_000, annualRatePercent: 7, years: 5 });
     expect(Math.round(result.maturityValue)).toBe(141_478);
