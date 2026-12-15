@@ -1,6 +1,6 @@
 // Follows the reference page (emi.tsx): title and intro, inputs, results, how it's calculated,
 // source, disclaimer (docs/DESIGN.md).
-import { formatINR, sip } from "@fc/calc";
+import { formatINR, formatNumber, sip } from "@fc/calc";
 import { useState } from "react";
 import { calculators } from "../calculators.ts";
 import { Card } from "../components/Card.tsx";
@@ -71,6 +71,10 @@ export function SipPage() {
             <ResultRow primary label="Future value" value={formatINR(result.futureValue)} />
             <ResultRow label="Total invested" value={formatINR(result.totalInvested)} />
             <ResultRow label="Estimated gains" value={formatINR(result.estimatedGains)} />
+            <ResultRow
+              label="Gains as a share of what you invested"
+              value={`${formatNumber(result.estimatedGainsPercent)}% of what you invested`}
+            />
           </dl>
         ) : (
           <p role="alert" className="text-sm text-red-700">

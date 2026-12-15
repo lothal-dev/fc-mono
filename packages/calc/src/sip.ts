@@ -12,6 +12,8 @@ export interface SipResult {
   futureValue: number;
   totalInvested: number;
   estimatedGains: number;
+  /** Estimated gains as a % of the total invested, rounded to one decimal place. */
+  estimatedGainsPercent: number;
 }
 
 /**
@@ -57,5 +59,7 @@ export function sip({ monthlyInvestment, annualReturnPercent, years }: SipInput)
       "These numbers are too large to calculate. Try a smaller investment, a lower return or a shorter time period.",
     );
   }
-  return { futureValue, totalInvested, estimatedGains: futureValue - totalInvested };
+  const estimatedGains = futureValue - totalInvested;
+  const estimatedGainsPercent = Math.round((estimatedGains / totalInvested) * 1000) / 10;
+  return { futureValue, totalInvested, estimatedGains, estimatedGainsPercent };
 }
