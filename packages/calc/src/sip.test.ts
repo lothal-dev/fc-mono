@@ -109,6 +109,36 @@ describe("sip", () => {
     }
   });
 
+  it("₹10,000 a month at 12% for 10 years with a 10% step-up grows to ₹33,74,326", () => {
+    const input = { monthlyInvestment: 10_000, annualReturnPercent: 12, years: 10 };
+    const result = sip({ ...input, stepUpPercent: 10 });
+    expect(Math.round(result.futureValue)).toBe(3_374_326);
+    expect(Math.round(result.totalInvested)).toBe(1_912_491);
+    expect(Math.round(sip({ ...input, stepUpPercent: 0 }).futureValue)).toBe(2_323_391);
+  });
+
+  it("₹5,000 a month at 10% for 15 years with a 5% step-up grows to ₹27,49,965", () => {
+    const result = sip({
+      monthlyInvestment: 5_000,
+      annualReturnPercent: 10,
+      years: 15,
+      stepUpPercent: 5,
+    });
+    expect(Math.round(result.futureValue)).toBe(2_749_965);
+    expect(Math.round(result.totalInvested)).toBe(1_294_714);
+  });
+
+  it("rejects a step-up below 0% or above 100%", () => {
+    const valid = { monthlyInvestment: 1_000, annualReturnPercent: 12, years: 10 };
+    expect(() => sip({ ...valid, stepUpPercent: -1 })).toThrow(
+      "The yearly step-up can't be negative.",
+    );
+    expect(() => sip({ ...valid, stepUpPercent: 101 })).toThrow(
+      "The yearly step-up can't be more than 100%.",
+    );
+    expect(() => sip({ ...valid, stepUpPercent: Number.NaN })).toThrow("Enter the yearly step-up.");
+  });
+
   it("asks for the number when a field is empty", () => {
     const valid = { monthlyInvestment: 1_000, annualReturnPercent: 12, years: 10 };
     expect(() => sip({ ...valid, monthlyInvestment: Number.NaN })).toThrow(
