@@ -1,5 +1,5 @@
 // Fixed deposit calculator page, following the structure of emi.tsx (docs/DESIGN.md).
-import { fd, formatINR } from "@fc/calc";
+import { fd, formatINR, formatNumber } from "@fc/calc";
 import { useState } from "react";
 import { calculators } from "../calculators.ts";
 import { Card } from "../components/Card.tsx";
@@ -69,6 +69,10 @@ export function FdPage() {
           <dl className="flex flex-col gap-3" aria-live="polite">
             <ResultRow primary label="Maturity value" value={formatINR(result.maturityValue)} />
             <ResultRow label="Interest earned" value={formatINR(result.interestEarned)} />
+            <ResultRow
+              label="Interest as % of deposit"
+              value={`${formatNumber(result.interestPercentOfDeposit)}%`}
+            />
             <ResultRow
               label="Effective annual yield"
               value={`${result.effectiveAnnualYieldPercent.toFixed(2)}%`}
