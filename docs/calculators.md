@@ -46,6 +46,26 @@ effective annual yield = (1 + r / 4)^4 − 1
 
 **Test:** `packages/calc/src/fd.test.ts`
 
+## PPF calculator
+
+Maturity value of a Public Provident Fund account. Each deposit is assumed to go in at the start of the year, and interest is compounded once a year.
+
+```
+M = P × ((1 + r)^n − 1) / r × (1 + r)
+```
+
+- `M`: the maturity value in rupees. Interest earned is `M − P × n`.
+- `P`: the yearly deposit, from ₹500 to ₹1,50,000.
+- `r`: the yearly rate as a fraction (7.1% is 0.071). The government reviews the rate every quarter, so the page doesn't claim any rate is current.
+- `n`: the term in years: 15, or 15 plus whole 5-year extensions (15, 20 … 50).
+- At a 0% rate the maturity value is `P × n`.
+
+**Worked example:** ₹1,50,000 a year at 7.1% for 15 years. The maturity value is ₹40,68,209: ₹22,50,000 deposited and ₹18,18,209 interest.
+
+**Source:** [National Savings Institute: PPF scheme rules](https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55)
+
+**Test:** `packages/calc/src/ppf.test.ts`
+
 ## SIP calculator
 
 Future value of a monthly SIP, with each instalment invested at the start of the month and returns compounded monthly.
