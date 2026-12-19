@@ -80,6 +80,8 @@ preview:
   url: https://deploy-preview-{pr}--fc-mono.netlify.app
   pages:
     - "/"
+    # A calculator page too, so a change to shared components or styles is seen with inputs and results.
+    - "/emi"
   page_from: "^apps/web/src/routes/(?!home)([a-z0-9-]+)[.]tsx$"
   # Netlify reports the preview as the "deploy/netlify" commit status.
   status_context: netlify
