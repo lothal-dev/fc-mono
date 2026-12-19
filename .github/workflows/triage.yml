@@ -1,9 +1,12 @@
-# Triage new and edited issues from collaborators (or any issue a maintainer labels "triage").
+# Triage new and edited issues from collaborators (or any issue a maintainer labels "triage"),
+# and run it again when someone who can push replies on an issue it found not ready.
 name: triage
 
 on:
   issues:
     types: [opened, edited, reopened, labeled]
+  issue_comment:
+    types: [created]
 
 concurrency:
   group: triage-${{ github.event.issue.number }}
@@ -17,14 +20,20 @@ permissions:
 
 jobs:
   triage:
+    # A reply counts only from someone who can push, on an issue (not a PR) marked needs-info.
+    # Anyone else's reply starts nothing; lightsout checks the replies again before reading them.
     if: >-
-      (github.event.action != 'labeled' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+      (github.event_name == 'issues' && github.event.action != 'labeled' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
       || github.event.label.name == 'triage'
-    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@5fab8a70955b0415aece8234d765adabf35b7e34
+      || (github.event_name == 'issue_comment' && !github.event.issue.pull_request
+          && contains(github.event.issue.labels.*.name, 'needs-info')
+          && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@1b0ed0d86b88d086f88698290b55b31fd86df283
     with:
       issue: ${{ github.event.issue.number }}
+      from-reply: ${{ github.event_name == 'issue_comment' }}
       # The same commit as in "uses:" above. GitHub doesn't tell a called workflow which commit of
       # itself is running, so the kit is checked out at this ref. Change both together.
-      lightsout-ref: 5fab8a70955b0415aece8234d765adabf35b7e34
+      lightsout-ref: 1b0ed0d86b88d086f88698290b55b31fd86df283
     secrets:
       claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
