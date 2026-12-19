@@ -10,6 +10,8 @@ export interface FdInput {
 export interface FdResult {
   maturityValue: number;
   interestEarned: number;
+  /** Interest earned as a % of the deposit, rounded to one decimal place. */
+  interestPercentOfDeposit: number;
   /** Real yearly return in %, after quarterly compounding: 7% a year gives about 7.19. */
   effectiveAnnualYieldPercent: number;
 }
@@ -48,5 +50,7 @@ export function fd({ principal, annualRatePercent, years }: FdInput): FdResult {
   }
   // Effective annual yield = (1 + r / 4)^4 − 1, as a percentage.
   const effectiveAnnualYieldPercent = ((1 + annualRatePercent / 400) ** 4 - 1) * 100;
-  return { maturityValue, interestEarned: maturityValue - principal, effectiveAnnualYieldPercent };
+  const interestEarned = maturityValue - principal;
+  const interestPercentOfDeposit = Math.round((interestEarned / principal) * 1000) / 10;
+  return { maturityValue, interestEarned, interestPercentOfDeposit, effectiveAnnualYieldPercent };
 }

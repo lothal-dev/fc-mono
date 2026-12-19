@@ -30,6 +30,13 @@ describe("fd", () => {
     ).toBe(606_704);
   });
 
+  it("shows interest as a % of the deposit, to one decimal place", () => {
+    const a = fd({ principal: 100_000, annualRatePercent: 7, years: 5 });
+    expect(a.interestPercentOfDeposit).toBe(41.5);
+    const b = fd({ principal: 500_000, annualRatePercent: 6.5, years: 3 });
+    expect(b.interestPercentOfDeposit).toBe(21.3);
+  });
+
   it("a zero rate returns the deposit", () => {
     const result = fd({ principal: 50_000, annualRatePercent: 0, years: 2 });
     expect(result.maturityValue).toBe(50_000);
