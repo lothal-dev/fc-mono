@@ -5,6 +5,7 @@ import { FdPage } from "./routes/fd.tsx";
 import { GstPage } from "./routes/gst.tsx";
 import { HomePage } from "./routes/home.tsx";
 import { IncomeTaxPage } from "./routes/income-tax.tsx";
+import { NscPage } from "./routes/nsc.tsx";
 import { PpfPage } from "./routes/ppf.tsx";
 import { SipPage } from "./routes/sip.tsx";
 
@@ -14,6 +15,7 @@ const routes = [
   createRoute({ getParentRoute: () => rootRoute, path: "/", component: HomePage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/emi", component: EmiPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/fd", component: FdPage }),
+  createRoute({ getParentRoute: () => rootRoute, path: "/nsc", component: NscPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/ppf", component: PpfPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/sip", component: SipPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/gst", component: GstPage }),

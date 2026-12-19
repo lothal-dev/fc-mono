@@ -34,6 +34,14 @@ export const calculators: Calculator[] = [
   },
   {
     group: "Investments",
+    path: "/nsc",
+    name: "NSC calculator",
+    description: "What will my National Savings Certificate pay at maturity?",
+    sourceUrl: "https://www.indiapost.gov.in/Financial/Pages/Content/NSC.aspx",
+    sourceName: "India Post: National Savings Certificate",
+  },
+  {
+    group: "Investments",
     path: "/ppf",
     name: "PPF calculator",
     description: "What will my PPF account be worth at maturity?",
