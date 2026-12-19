@@ -11,11 +11,11 @@ One page per calculator. Each page answers one question, shows how the answer wa
 | Calculator | Question it answers                                                      | Status                 |
 | ---------- | ------------------------------------------------------------------------ | ---------------------- |
 | EMI        | What will my loan cost each month, and in total?                         | Built (reference page) |
-| SIP        | What will a monthly investment grow to?                                  | Planned                |
-| PPF        | What will my PPF account be worth at maturity?                           | Planned                |
+| SIP        | What will a monthly investment grow to?                                  | Built                  |
+| PPF        | What will my PPF account be worth at maturity?                           | Built                  |
 | Income tax | How much tax do I pay under the old and new regimes, and which is lower? | Planned                |
-| GST        | What is the GST on an amount, added or included?                         | Planned                |
-| FD         | What will a fixed deposit pay at maturity?                               | Planned                |
+| GST        | What is the GST on an amount, added or included?                         | Built                  |
+| FD         | What will a fixed deposit pay at maturity?                               | Built                  |
 
 ## Rules
 
