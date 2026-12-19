@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 interface ResultRowProps {
   label: string;
   value: string;
@@ -8,13 +10,16 @@ interface ResultRowProps {
 export function ResultRow({ label, value, primary = false }: ResultRowProps) {
   return (
     <div className="flex items-baseline justify-between gap-4">
-      <dt className={primary ? "font-medium text-zinc-700" : "text-sm text-zinc-600"}>{label}</dt>
+      <dt
+        className={cn("text-muted-foreground", primary ? "font-medium text-foreground" : "text-sm")}
+      >
+        {label}
+      </dt>
       <dd
-        className={
-          primary
-            ? "text-3xl font-semibold text-emerald-700 tabular-nums"
-            : "font-medium tabular-nums"
-        }
+        className={cn(
+          "tabular-nums",
+          primary ? "text-3xl font-semibold text-primary" : "font-medium",
+        )}
       >
         {value}
       </dd>
