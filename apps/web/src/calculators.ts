@@ -56,6 +56,15 @@ export const calculators: Calculator[] = [
     sourceUrl: "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf",
     sourceName: "GST Council: FAQs on the GST rate changes",
   },
+  {
+    group: "Tax",
+    path: "/income-tax",
+    name: "Income tax calculator",
+    description: "How much income tax do I pay under the new regime?",
+    sourceUrl:
+      "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-2/itr-2-faqs",
+    sourceName: "Income Tax Department: ITR-2 FAQs",
+  },
 ];
 
 /** Calculators by group, in heading order. Groups with no calculators are left out. */
