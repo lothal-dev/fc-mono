@@ -34,6 +34,14 @@ export const calculators: Calculator[] = [
   },
   {
     group: "Investments",
+    path: "/ppf",
+    name: "PPF calculator",
+    description: "What will my PPF account be worth at maturity?",
+    sourceUrl: "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55",
+    sourceName: "National Savings Institute: PPF scheme rules",
+  },
+  {
+    group: "Investments",
     path: "/sip",
     name: "SIP calculator",
     description: "What will a monthly investment grow to?",
