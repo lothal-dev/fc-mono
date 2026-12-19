@@ -3,5 +3,6 @@ export { fd, type FdInput, type FdResult } from "./fd.ts";
 export { formatINR, formatINRPaise, formatNumber } from "./format.ts";
 export { gst, type GstInput, type GstResult } from "./gst.ts";
 export { incomeTax, type IncomeTaxInput, type IncomeTaxResult } from "./income-tax.ts";
+export { nsc, NSC_YEARS, type NscInput, type NscResult } from "./nsc.ts";
 export { ppf, type PpfInput, type PpfResult } from "./ppf.ts";
 export { sip, type SipInput, type SipResult } from "./sip.ts";
