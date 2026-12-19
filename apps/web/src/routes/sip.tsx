@@ -10,9 +10,17 @@ import { ResultRow } from "../components/ResultRow.tsx";
 
 const page = calculators.find((calculator) => calculator.path === "/sip")!;
 
-function trySip(monthlyInvestment: number, annualReturnPercent: number, years: number) {
+function trySip(
+  monthlyInvestment: number,
+  annualReturnPercent: number,
+  years: number,
+  stepUpPercent: number,
+) {
   try {
-    return { result: sip({ monthlyInvestment, annualReturnPercent, years }), error: null };
+    return {
+      result: sip({ monthlyInvestment, annualReturnPercent, years, stepUpPercent }),
+      error: null,
+    };
   } catch (error) {
     return { result: null, error: error instanceof Error ? error.message : String(error) };
   }
@@ -22,7 +30,8 @@ export function SipPage() {
   const [monthlyInvestment, setMonthlyInvestment] = useState(10_000);
   const [annualReturn, setAnnualReturn] = useState(12);
   const [years, setYears] = useState(10);
-  const { result, error } = trySip(monthlyInvestment, annualReturn, years);
+  const [stepUp, setStepUp] = useState(0);
+  const { result, error } = trySip(monthlyInvestment, annualReturn, years, stepUp);
 
   return (
     <div className="flex flex-col gap-6">
@@ -62,6 +71,15 @@ export function SipPage() {
             max={50}
             step={1}
           />
+          <NumberField
+            label="Yearly step-up"
+            unit="%"
+            value={stepUp}
+            onChange={setStepUp}
+            min={0}
+            max={100}
+            step={1}
+          />
         </div>
       </Card>
 
@@ -95,6 +113,10 @@ export function SipPage() {
           <p>
             M is the future value, P is the monthly investment, i is the monthly return (the yearly
             return ÷ 12 ÷ 100) and n is the number of monthly instalments.
+          </p>
+          <p>
+            With a yearly step-up, the monthly amount rises by the step-up % at the start of each
+            new year.
           </p>
           <p>
             Source:{" "}
