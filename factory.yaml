@@ -10,6 +10,9 @@ intake:
   # label above and starts the factory. "off": a person adds the label. Issues from anyone else
   # always wait for a person.
   auto_build: collaborators
+  # "collaborators": when triage finds an issue from someone with write access too big, it splits it
+  # into sub-issues in build order and triages each. "off": only when someone replies "split it".
+  auto_split: collaborators
   tracker: github
   # A maintainer adds the "factory" label to start a build.
   start: label
