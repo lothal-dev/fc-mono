@@ -11,6 +11,8 @@ export interface PpfResult {
   maturityValue: number;
   totalDeposited: number;
   interestEarned: number;
+  /** Interest earned as a % of the total deposited, rounded to one decimal place. */
+  interestPercentOfDeposits: number;
 }
 
 /**
@@ -50,5 +52,7 @@ export function ppf({ yearlyDeposit, annualRatePercent, years }: PpfInput): PpfR
     throw new RangeError("This interest rate is too large to calculate. Try a lower rate.");
   }
   const totalDeposited = yearlyDeposit * years;
-  return { maturityValue, totalDeposited, interestEarned: maturityValue - totalDeposited };
+  const interestEarned = maturityValue - totalDeposited;
+  const interestPercentOfDeposits = Math.round((interestEarned / totalDeposited) * 1000) / 10;
+  return { maturityValue, totalDeposited, interestEarned, interestPercentOfDeposits };
 }

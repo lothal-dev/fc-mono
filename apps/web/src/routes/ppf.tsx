@@ -70,6 +70,10 @@ export function PpfPage() {
             <ResultRow primary label="Maturity value" value={formatINR(result.maturityValue)} />
             <ResultRow label="Total deposited" value={formatINR(result.totalDeposited)} />
             <ResultRow label="Interest earned" value={formatINR(result.interestEarned)} />
+            <ResultRow
+              label="Interest as % of deposits"
+              value={`${result.interestPercentOfDeposits.toFixed(1)}%`}
+            />
           </dl>
         ) : (
           <p role="alert" className="text-sm text-red-700">
