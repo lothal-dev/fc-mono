@@ -46,6 +46,25 @@ effective annual yield = (1 + r / 4)^4 − 1
 
 **Test:** `packages/calc/src/fd.test.ts`
 
+## NSC calculator
+
+Maturity value of a National Savings Certificate. The term is 5 years, and interest is compounded once a year.
+
+```
+M = P × (1 + r)^5
+```
+
+- `M`: the maturity value in rupees. Interest earned is `M − P`.
+- `P`: the amount invested, at least ₹1,000 and in multiples of ₹100.
+- `r`: the yearly rate as a fraction (7.7% is 0.077).
+- At a 0% rate the maturity value is `P`.
+
+**Worked example:** ₹1,00,000 at 7.7% for 5 years. The maturity value is ₹1,44,903, so the interest earned is ₹44,903.
+
+**Source:** [India Post: National Savings Certificate](https://www.indiapost.gov.in/Financial/Pages/Content/NSC.aspx)
+
+**Test:** `packages/calc/src/nsc.test.ts`
+
 ## PPF calculator
 
 Maturity value of a Public Provident Fund account. Each deposit is assumed to go in at the start of the year, and interest is compounded once a year.
@@ -110,3 +129,29 @@ CGST = SGST = GST ÷ 2
 **Source:** [GST Council: FAQs on the GST rate changes](https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf)
 
 **Test:** `packages/calc/src/gst.test.ts`
+
+## Income tax calculator
+
+Income tax under the new regime for a resident individual under 60 (FY 2025-26). Surcharge, other deductions and capital gains are not included. Tax and cess are rounded to the nearest rupee.
+
+```
+taxable income = income − standard deduction
+tax            = slab tax on taxable income
+                 (₹0 if taxable income ≤ ₹12,00,000;
+                  above that, the smaller of slab tax and taxable income − ₹12,00,000)
+cess           = tax × 4 ÷ 100
+total          = tax + cess
+```
+
+- `income`: the yearly income in rupees.
+- `standard deduction`: ₹75,000 for salary and pension (never more than the income), ₹0 for other income.
+- `slab tax`: 0% up to ₹4,00,000; 5% from ₹4,00,001 to ₹8,00,000; 10% to ₹12,00,000; 15% to ₹16,00,000; 20% to ₹20,00,000; 25% to ₹24,00,000; 30% above ₹24,00,000. Each rate applies only to the part of the taxable income in that band.
+- Section 87A rebate: no tax when taxable income is up to ₹12,00,000.
+- Marginal relief: just above ₹12,00,000 the tax is capped at the amount by which taxable income exceeds ₹12,00,000.
+- `cess`: the 4% health and education cess on the tax.
+
+**Worked example:** a salary of ₹20,00,000. Taxable income is ₹19,25,000, the tax is ₹1,85,000, the cess is ₹7,400 and the total is ₹1,92,400.
+
+**Source:** [Income Tax Department: ITR-2 FAQs](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-2/itr-2-faqs)
+
+**Test:** `packages/calc/src/income-tax.test.ts`
