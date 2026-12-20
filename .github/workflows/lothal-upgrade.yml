@@ -20,9 +20,9 @@ concurrency:
 
 jobs:
   upgrade:
-    uses: lothal-dev/lothal/.github/workflows/upgrade.yml@edef69cc416e96dee12db2a3f0894357edcaa3eb
+    uses: lothal-dev/lothal/.github/workflows/upgrade.yml@841e8fc5b2fd668d5d3d302418afec9ec318f1c5
     with:
       # The same commit as in "uses:" above. Change both together.
-      lothal-ref: edef69cc416e96dee12db2a3f0894357edcaa3eb
+      lothal-ref: 841e8fc5b2fd668d5d3d302418afec9ec318f1c5
     secrets:
       upgrade-token: ${{ secrets.LOTHAL_UPGRADE_TOKEN }}

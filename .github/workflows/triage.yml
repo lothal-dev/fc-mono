@@ -28,12 +28,12 @@ jobs:
       || (github.event_name == 'issue_comment' && !github.event.issue.pull_request
           && contains(github.event.issue.labels.*.name, 'needs-info')
           && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
-    uses: lothal-dev/lothal/.github/workflows/triage.yml@edef69cc416e96dee12db2a3f0894357edcaa3eb
+    uses: lothal-dev/lothal/.github/workflows/triage.yml@841e8fc5b2fd668d5d3d302418afec9ec318f1c5
     with:
       issue: ${{ github.event.issue.number }}
       from-reply: ${{ github.event_name == 'issue_comment' }}
       # The same commit as in "uses:" above. GitHub doesn't tell a called workflow which commit of
       # itself is running, so the kit is checked out at this ref. Change both together.
-      lothal-ref: edef69cc416e96dee12db2a3f0894357edcaa3eb
+      lothal-ref: 841e8fc5b2fd668d5d3d302418afec9ec318f1c5
     secrets:
       claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
