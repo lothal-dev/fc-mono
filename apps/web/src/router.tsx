@@ -1,4 +1,9 @@
-import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+  type RouterHistory,
+} from "@tanstack/react-router";
 import { Layout } from "./components/Layout.tsx";
 import { EmiPage } from "./routes/emi.tsx";
 import { FdPage } from "./routes/fd.tsx";
@@ -6,10 +11,11 @@ import { GstPage } from "./routes/gst.tsx";
 import { HomePage } from "./routes/home.tsx";
 import { IncomeTaxPage } from "./routes/income-tax.tsx";
 import { NscPage } from "./routes/nsc.tsx";
+import { NotFoundPage } from "./routes/not-found.tsx";
 import { PpfPage } from "./routes/ppf.tsx";
 import { SipPage } from "./routes/sip.tsx";
 
-const rootRoute = createRootRoute({ component: Layout });
+const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFoundPage });
 
 const routes = [
   createRoute({ getParentRoute: () => rootRoute, path: "/", component: HomePage }),
@@ -22,7 +28,11 @@ const routes = [
   createRoute({ getParentRoute: () => rootRoute, path: "/income-tax", component: IncomeTaxPage }),
 ];
 
-export const router = createRouter({ routeTree: rootRoute.addChildren(routes) });
+const routeTree = rootRoute.addChildren(routes);
+
+export const createAppRouter = (history?: RouterHistory) => createRouter({ routeTree, history });
+
+export const router = createAppRouter();
 
 declare module "@tanstack/react-router" {
   interface Register {
