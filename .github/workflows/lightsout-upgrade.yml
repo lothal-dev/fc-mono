@@ -20,9 +20,9 @@ concurrency:
 
 jobs:
   upgrade:
-    uses: mbaljeetsingh/lightsout/.github/workflows/upgrade.yml@a29e4499460cf356ce704f036f6b41c651c40a0c
+    uses: mbaljeetsingh/lightsout/.github/workflows/upgrade.yml@cb1ca1e3378c5fa68d5d73e664d9752a12d38091
     with:
       # The same commit as in "uses:" above. Change both together.
-      lightsout-ref: a29e4499460cf356ce704f036f6b41c651c40a0c
+      lightsout-ref: cb1ca1e3378c5fa68d5d73e664d9752a12d38091
     secrets:
       upgrade-token: ${{ secrets.LIGHTSOUT_UPGRADE_TOKEN }}

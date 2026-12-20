@@ -63,7 +63,7 @@ jobs:
     concurrency:
       group: ${{ github.event.issue.pull_request && format('factory-pr-{0}', github.event.issue.number) || github.event.pull_request && format('factory-pr-{0}', github.event.pull_request.number) || 'factory' }}
       cancel-in-progress: false
-    uses: mbaljeetsingh/lightsout/.github/workflows/factory.yml@a29e4499460cf356ce704f036f6b41c651c40a0c
+    uses: mbaljeetsingh/lightsout/.github/workflows/factory.yml@cb1ca1e3378c5fa68d5d73e664d9752a12d38091
     with:
       # A label builds the whole backlog (issue 0), not just the issue that was labelled: GitHub
       # keeps only one waiting run, so the one that survives must pick up every labelled issue.
@@ -74,6 +74,6 @@ jobs:
       pr: ${{ github.event.issue.pull_request && github.event.issue.number || github.event.pull_request.number || fromJSON(inputs.pr || '0') }}
       # The same commit as in "uses:" above. GitHub doesn't tell a called workflow which commit of
       # itself is running, so the kit is checked out at this ref. Change both together.
-      lightsout-ref: a29e4499460cf356ce704f036f6b41c651c40a0c
+      lightsout-ref: cb1ca1e3378c5fa68d5d73e664d9752a12d38091
     secrets:
       claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
