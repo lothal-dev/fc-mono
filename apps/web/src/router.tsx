@@ -25,6 +25,8 @@ const routes = [
 
 export const router = createRouter({ routeTree: rootRoute.addChildren(routes) });
 
+// Set the title for the page the visit starts on, then follow client-side navigation.
+document.title = pageTitle(router.state.location.pathname);
 router.subscribe("onResolved", ({ toLocation }) => {
   document.title = pageTitle(toLocation.pathname);
 });
