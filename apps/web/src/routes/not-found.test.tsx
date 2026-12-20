@@ -13,6 +13,8 @@ describe("not found", () => {
   it("renders Page not found for an unknown path, with the calculators", async () => {
     const html = await render("/emi-calculator");
     expect(html).toContain("Page not found");
+    expect(html).toContain("<header");
+    expect(html).toContain("<footer");
     expect(html).toContain("Loans");
     expect(html).toContain('href="/emi"');
   });
