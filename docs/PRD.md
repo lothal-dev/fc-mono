@@ -8,14 +8,15 @@ People in India planning a loan, an investment or their tax, on a phone, often o
 
 One page per calculator. Each page answers one question, shows how the answer was worked out, and links the official source.
 
-| Calculator | Question it answers                                                      | Status                 |
-| ---------- | ------------------------------------------------------------------------ | ---------------------- |
-| EMI        | What will my loan cost each month, and in total?                         | Built (reference page) |
-| SIP        | What will a monthly investment grow to?                                  | Built                  |
-| PPF        | What will my PPF account be worth at maturity?                           | Built                  |
-| Income tax | How much tax do I pay under the old and new regimes, and which is lower? | Planned                |
-| GST        | What is the GST on an amount, added or included?                         | Built                  |
-| FD         | What will a fixed deposit pay at maturity?                               | Built                  |
+| Calculator | Question it answers                                                      | Status                  |
+| ---------- | ------------------------------------------------------------------------ | ----------------------- |
+| EMI        | What will my loan cost each month, and in total?                         | Built (reference page)  |
+| FD         | What will a fixed deposit pay at maturity?                               | Built                   |
+| NSC        | What will my National Savings Certificate pay at maturity?               | Built                   |
+| PPF        | What will my PPF account be worth at maturity?                           | Built                   |
+| SIP        | What will a monthly investment grow to?                                  | Built                   |
+| GST        | What is the GST on an amount, added or included?                         | Built                   |
+| Income tax | How much tax do I pay under the old and new regimes, and which is lower? | Built (new regime only) |
 
 ## Rules
 
