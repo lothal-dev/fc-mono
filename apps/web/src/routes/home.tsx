@@ -1,15 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { groupedCalculators } from "../calculators.ts";
 
-export function HomePage() {
+export function CalculatorGroups() {
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Financial calculators for India</h1>
-        <p className="mt-1 text-zinc-600">
-          Quick answers in rupees, with the working shown and the official source linked.
-        </p>
-      </div>
+    <>
       {groupedCalculators().map(({ group, calculators }) => (
         <section key={group} className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">{group}</h2>
@@ -28,6 +22,20 @@ export function HomePage() {
           </ul>
         </section>
       ))}
+    </>
+  );
+}
+
+export function HomePage() {
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="text-2xl font-semibold">Financial calculators for India</h1>
+        <p className="mt-1 text-zinc-600">
+          Quick answers in rupees, with the working shown and the official source linked.
+        </p>
+      </div>
+      <CalculatorGroups />
     </div>
   );
 }
