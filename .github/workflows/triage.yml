@@ -21,19 +21,19 @@ permissions:
 jobs:
   triage:
     # A reply counts only from someone who can push, on an issue (not a PR) marked needs-info.
-    # Anyone else's reply starts nothing; lightsout checks the replies again before reading them.
+    # Anyone else's reply starts nothing; lothal checks the replies again before reading them.
     if: >-
       (github.event_name == 'issues' && github.event.action != 'labeled' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
       || github.event.label.name == 'triage'
       || (github.event_name == 'issue_comment' && !github.event.issue.pull_request
           && contains(github.event.issue.labels.*.name, 'needs-info')
           && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
-    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@0052991fe221a199b5a360622e1cbf0355a9fae9
+    uses: lothal-dev/lothal/.github/workflows/triage.yml@edef69cc416e96dee12db2a3f0894357edcaa3eb
     with:
       issue: ${{ github.event.issue.number }}
       from-reply: ${{ github.event_name == 'issue_comment' }}
       # The same commit as in "uses:" above. GitHub doesn't tell a called workflow which commit of
       # itself is running, so the kit is checked out at this ref. Change both together.
-      lightsout-ref: 0052991fe221a199b5a360622e1cbf0355a9fae9
+      lothal-ref: edef69cc416e96dee12db2a3f0894357edcaa3eb
     secrets:
       claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

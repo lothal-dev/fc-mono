@@ -2,7 +2,7 @@
   "name": "fc-mono",
   "version": "0.0.0",
   "private": true,
-  "description": "Financial calculators for India: EMI, SIP, PPF, income tax and more. Built by the lightsout factory.",
+  "description": "Financial calculators for India: EMI, SIP, PPF, income tax and more. Built by the Lothal factory.",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
