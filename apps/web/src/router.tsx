@@ -14,6 +14,7 @@ import { NscPage } from "./routes/nsc.tsx";
 import { NotFoundPage } from "./routes/not-found.tsx";
 import { PpfPage } from "./routes/ppf.tsx";
 import { SipPage } from "./routes/sip.tsx";
+import { SsyPage } from "./routes/ssy.tsx";
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFoundPage });
 
@@ -24,6 +25,7 @@ const routes = [
   createRoute({ getParentRoute: () => rootRoute, path: "/nsc", component: NscPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/ppf", component: PpfPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/sip", component: SipPage }),
+  createRoute({ getParentRoute: () => rootRoute, path: "/ssy", component: SsyPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/gst", component: GstPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/income-tax", component: IncomeTaxPage }),
 ];

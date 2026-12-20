@@ -6,3 +6,10 @@ export { incomeTax, type IncomeTaxInput, type IncomeTaxResult } from "./income-t
 export { nsc, NSC_YEARS, type NscInput, type NscResult } from "./nsc.ts";
 export { ppf, type PpfInput, type PpfResult } from "./ppf.ts";
 export { sip, type SipInput, type SipResult } from "./sip.ts";
+export {
+  ssy,
+  SSY_DEPOSIT_YEARS,
+  SSY_MATURITY_YEARS,
+  type SsyInput,
+  type SsyResult,
+} from "./ssy.ts";
