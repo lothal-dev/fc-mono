@@ -1,5 +1,6 @@
 import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
 import { Layout } from "./components/Layout.tsx";
+import { pageTitle } from "./page-title.ts";
 import { EmiPage } from "./routes/emi.tsx";
 import { FdPage } from "./routes/fd.tsx";
 import { GstPage } from "./routes/gst.tsx";
@@ -23,6 +24,10 @@ const routes = [
 ];
 
 export const router = createRouter({ routeTree: rootRoute.addChildren(routes) });
+
+router.subscribe("onResolved", ({ toLocation }) => {
+  document.title = pageTitle(toLocation.pathname);
+});
 
 declare module "@tanstack/react-router" {
   interface Register {
