@@ -28,12 +28,12 @@ jobs:
       || (github.event_name == 'issue_comment' && !github.event.issue.pull_request
           && contains(github.event.issue.labels.*.name, 'needs-info')
           && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
-    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@a8d224c6603d64c0823588943e75f833030badc1
+    uses: mbaljeetsingh/lightsout/.github/workflows/triage.yml@0052991fe221a199b5a360622e1cbf0355a9fae9
     with:
       issue: ${{ github.event.issue.number }}
       from-reply: ${{ github.event_name == 'issue_comment' }}
       # The same commit as in "uses:" above. GitHub doesn't tell a called workflow which commit of
       # itself is running, so the kit is checked out at this ref. Change both together.
-      lightsout-ref: a8d224c6603d64c0823588943e75f833030badc1
+      lightsout-ref: 0052991fe221a199b5a360622e1cbf0355a9fae9
     secrets:
       claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
