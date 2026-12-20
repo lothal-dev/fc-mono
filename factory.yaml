@@ -1,4 +1,4 @@
-# factory.yaml: this repo's settings for the lightsout factory.
+# factory.yaml: this repo's settings for the Lothal factory.
 
 project:
   install: pnpm install
@@ -60,9 +60,9 @@ gate:
   # (Netlify's own app still deploys on the merge.)
   after_merge:
     - ci.yml
-  # The lightsout reviewer is the only one the gate can check. CodeRabbit isn't installed.
+  # The lothal reviewer is the only one the gate can check. CodeRabbit isn't installed.
   require_reviews:
-    - lightsout
+    - lothal
   review_agent: claude-code
 
 audit:
