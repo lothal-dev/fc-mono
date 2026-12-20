@@ -57,6 +57,14 @@ export const calculators: Calculator[] = [
     sourceName: "Bajaj Finserv Mutual Fund: SIP calculation formula",
   },
   {
+    group: "Investments",
+    path: "/ssy",
+    name: "SSY calculator",
+    description: "What will my Sukanya Samriddhi account be worth at maturity?",
+    sourceUrl: "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=89",
+    sourceName: "National Savings Institute: Sukanya Samriddhi Account",
+  },
+  {
     group: "Tax",
     path: "/gst",
     name: "GST calculator",
