@@ -27,6 +27,14 @@ describe("ppf", () => {
     expect(r.interestEarned).toBe(0);
   });
 
+  it("shows interest as a % of deposits to one decimal place", () => {
+    const at = (years: number, annualRatePercent = 7.1) =>
+      ppf({ yearlyDeposit: 150_000, annualRatePercent, years }).interestPercentOfDeposits;
+    expect(at(15)).toBe(80.8);
+    expect(at(20)).toBe(121.9);
+    expect(at(15, 0)).toBe(0);
+  });
+
   it("accepts the smallest and largest deposits and the longest term", () => {
     expect(() => ppf({ yearlyDeposit: 500, annualRatePercent: 7.1, years: 15 })).not.toThrow();
     expect(() => ppf({ yearlyDeposit: 150_000, annualRatePercent: 7.1, years: 50 })).not.toThrow();

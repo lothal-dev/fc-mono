@@ -1,5 +1,5 @@
 // PPF calculator page, following the structure of emi.tsx (docs/DESIGN.md).
-import { formatINR, ppf } from "@fc/calc";
+import { formatINR, formatNumber, ppf } from "@fc/calc";
 import { useState } from "react";
 import { calculators } from "../calculators.ts";
 import { Card } from "../components/Card.tsx";
@@ -70,6 +70,10 @@ export function PpfPage() {
             <ResultRow primary label="Maturity value" value={formatINR(result.maturityValue)} />
             <ResultRow label="Total deposited" value={formatINR(result.totalDeposited)} />
             <ResultRow label="Interest earned" value={formatINR(result.interestEarned)} />
+            <ResultRow
+              label="Interest as % of deposits"
+              value={`${formatNumber(result.interestPercentOfDeposits)}%`}
+            />
           </dl>
         ) : (
           <p role="alert" className="text-sm text-red-700">
