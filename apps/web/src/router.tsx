@@ -13,6 +13,7 @@ import { IncomeTaxPage } from "./routes/income-tax.tsx";
 import { NscPage } from "./routes/nsc.tsx";
 import { NotFoundPage } from "./routes/not-found.tsx";
 import { PpfPage } from "./routes/ppf.tsx";
+import { RdPage } from "./routes/rd.tsx";
 import { SipPage } from "./routes/sip.tsx";
 import { SsyPage } from "./routes/ssy.tsx";
 
@@ -24,6 +25,7 @@ const routes = [
   createRoute({ getParentRoute: () => rootRoute, path: "/fd", component: FdPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/nsc", component: NscPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/ppf", component: PpfPage }),
+  createRoute({ getParentRoute: () => rootRoute, path: "/rd", component: RdPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/sip", component: SipPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/ssy", component: SsyPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/gst", component: GstPage }),
