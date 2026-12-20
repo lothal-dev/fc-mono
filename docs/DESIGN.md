@@ -13,7 +13,7 @@ Every calculator page has these sections, in this order. `apps/web/src/routes/em
 
 ## Look
 
-- One column, max width `max-w-xl`, generous spacing. Mobile first.
+- Mobile first. From 1024px a fixed left sidebar (site name, calculators grouped as on the home page, current page highlighted) and a centred main area up to `max-w-4xl`. Below 1024px a top bar with the site name and a menu button that opens the same list and closes after a pick (Escape also closes it). Nothing scrolls sideways at 375px.
 - The site uses shadcn/ui on Tailwind v4. The theme is CSS variables in `apps/web/src/styles.css`; `apps/web/components.json` configures shadcn.
 - The base colour is neutral (greys) and the accent is emerald (`--primary`, emerald-600), used for the main answer and links. Light mode only.
 - System font stack. Numbers use tabular figures (`tabular-nums`).
@@ -23,12 +23,12 @@ Every calculator page has these sections, in this order. `apps/web/src/routes/em
 
 ## Components
 
-| Component     | Use                                                                                         |
-| ------------- | ------------------------------------------------------------------------------------------- |
-| `Layout`      | Header with the site name and the list of calculators, and the footer                       |
-| `Card`        | A card with an optional title; built on shadcn `Card` (`components/ui`)                     |
-| `NumberField` | A labelled number input with a unit, min, max and step; built on shadcn `Input` and `Label` |
-| `ResultRow`   | A label and a formatted value; `primary` makes it the large main answer                     |
-| `Disclaimer`  | The not-financial-advice note                                                               |
+| Component     | Use                                                                                          |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| `Layout`      | Sidebar (1024px and up) or top bar with a menu (below), listing calculators by group; footer |
+| `Card`        | A card with an optional title; built on shadcn `Card` (`components/ui`)                      |
+| `NumberField` | A labelled number input with a unit, min, max and step; built on shadcn `Input` and `Label`  |
+| `ResultRow`   | A label and a formatted value; `primary` makes it the large main answer                      |
+| `Disclaimer`  | The not-financial-advice note                                                                |
 
 New components, new layouts and changes to these rules are always reviewed by a person.
