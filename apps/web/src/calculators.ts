@@ -50,6 +50,15 @@ export const calculators: Calculator[] = [
   },
   {
     group: "Investments",
+    path: "/rd",
+    name: "RD calculator",
+    description: "What will my Post Office recurring deposit pay at maturity?",
+    sourceUrl:
+      "https://www.indiapost.gov.in/Financial/Pages/Content/Recurring-Deposit-Account.aspx",
+    sourceName: "India Post: Recurring Deposit Account",
+  },
+  {
+    group: "Investments",
     path: "/sip",
     name: "SIP calculator",
     description: "What will a monthly investment grow to?",
