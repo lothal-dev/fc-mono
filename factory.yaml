@@ -63,7 +63,6 @@ gate:
   # The lothal reviewer is the only one the gate can check. CodeRabbit isn't installed.
   require_reviews:
     - lothal
-  review_agent: claude-code
 
 audit:
   # Test bed: every merge is audited.
