@@ -5,6 +5,7 @@ import {
   type RouterHistory,
 } from "@tanstack/react-router";
 import { Layout } from "./components/Layout.tsx";
+import { pageTitle } from "./page-title.ts";
 import { EmiPage } from "./routes/emi.tsx";
 import { FdPage } from "./routes/fd.tsx";
 import { GstPage } from "./routes/gst.tsx";
@@ -37,6 +38,12 @@ const routeTree = rootRoute.addChildren(routes);
 export const createAppRouter = (history?: RouterHistory) => createRouter({ routeTree, history });
 
 export const router = createAppRouter();
+
+// Set the title for the page the visit starts on, then follow client-side navigation.
+document.title = pageTitle(router.state.location.pathname);
+router.subscribe("onResolved", ({ toLocation }) => {
+  document.title = pageTitle(toLocation.pathname);
+});
 
 declare module "@tanstack/react-router" {
   interface Register {
